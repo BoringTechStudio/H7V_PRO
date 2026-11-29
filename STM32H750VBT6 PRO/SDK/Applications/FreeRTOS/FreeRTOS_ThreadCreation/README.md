@@ -39,6 +39,3 @@ The simplest thread-creation demo: two threads toggle LED1/LED2 at different per
 
 - 两个线程共用同一套 `osThreadAttr_t` 属性。
 - LED1 = 绿(PC1)，LED2 = 橙 / 红。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

@@ -39,6 +39,3 @@ Demonstrates a message queue: a producer sends 16-bit values and a consumer rece
 
 - 队列长度 1、元素 `uint16_t`；生产者写满阻塞、消费者取空阻塞。
 - 与 `FreeRTOS_Mail` 的区别：Mail 传指针型「邮件」，Queue 传值。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

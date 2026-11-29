@@ -40,6 +40,3 @@ microSD + FatFs demo over SDMMC1 DMA: mount / format, write a file and read it b
 - 若卡未格式化，会先用 `f_mkfs()` 建立 FAT 卷。
 - SD 卡检测为高电平有效（PD15）。
 - FatFs 选项见 `ffconf.h`（如 `_USE_LFN`）。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H743VIT6）。

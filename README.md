@@ -27,8 +27,8 @@ H7V_PRO/
 │  ├─ README.md / README_EN.md            板卡说明 / board guide
 │  ├─ PinMap.md                           引脚映射 / pin map
 │  └─ SDK/
-│     ├─ README.md / README_EN.md         SDK 说明（例程清单 / 移植改动）
-│     ├─ Examples/<分类>/<例程>/            ST 官方外设例程
+│     ├─ README.md / README_EN.md         SDK 说明（例程清单）
+│     ├─ Examples/<分类>/<例程>/            外设例程
 │     └─ Applications/                    独立应用（+ 部分型号的 hello_world）
 ├─ STM32H743VIT6 PRO/
 └─ STM32H750VBT6 PRO/
@@ -60,8 +60,3 @@ Every project folder is self-contained: `Drivers/` (CMSIS + HAL + board BSP + co
 - QSPI Flash：PB2/PB10/PD11/PD12/PE2/PD13（W25Q128）
 - SD 卡：SDMMC1（PD2/PC12/PC8-PC11 + PD15 卡检测）
 - DCMI 摄像头：OV5640 / OV2640
-
-## 五、重新生成 / Regeneration
-
-本仓库的工程树由 CubeMX/Keil 工程按 ST 官方例程适配而来，移植与适配记录见各目录下的
-`README.md` / `SDK/README.md`；如需按 ST 固件包重新生成，可参考其中的“移植说明”章节。

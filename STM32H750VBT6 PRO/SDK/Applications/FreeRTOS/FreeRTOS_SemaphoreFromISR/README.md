@@ -39,6 +39,3 @@ Demonstrates releasing a semaphore from an EXTI ISR (PC13 user key) to wake a wo
 
 - 使用 `BSP_PB_Init(BUTTON_TAMPER, BUTTON_MODE_EXTI)`；`BUTTON_TAMPER` 在板上别名到 PC13。
 - 中断中使用 CMSIS-RTOS v2 的 `osSemaphoreRelease`（FromISR 安全）。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

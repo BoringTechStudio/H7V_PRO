@@ -39,6 +39,3 @@ Demonstrates a mutex shared by three threads of different priorities, showing pr
 
 - 线程优先级与节奏见 `main.c` 中 `osThreadAttr_t.priority` 与线程内 `osDelay`。
 - 线程挂起状态判断使用 CMSIS-RTOS v2 的 `osThreadBlocked`（挂起即处于 Blocked）。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

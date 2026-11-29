@@ -39,6 +39,3 @@ USB HID device demo (enumerates as a HID mouse, supports remote wake-up).
 
 - 支持 USB 远程唤醒。
 - 自定义行为可修改 `usbd_hid.c` 的报表发送逻辑。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

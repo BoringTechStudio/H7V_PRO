@@ -39,6 +39,3 @@ USB CDC (virtual COM port) device demo.
 
 - 轮询周期由 `CDC_POLLING_INTERVAL` 决定。
 - 控制请求在 `CDC_Itf_Control()` 中处理。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

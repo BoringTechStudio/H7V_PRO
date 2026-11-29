@@ -41,6 +41,3 @@ Demonstrates FreeRTOS MPU: a privileged task plus two restricted user tasks that
 - 需使用 MPU 版端口（`portable/GCC/ARM_CM4_MPU` 等）+ `mpu_wrappers.c`。
 - 使用自定义分散加载文件划分特权 / 非特权代码与数据。
 - 本工程是唯一带 USART1 调试输出的 FreeRTOS 例程。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

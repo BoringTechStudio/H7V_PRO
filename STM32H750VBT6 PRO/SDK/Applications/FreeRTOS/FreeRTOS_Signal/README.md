@@ -39,6 +39,3 @@ Demonstrates thread flags: a signal generator sets flags, and two LED threads wa
 
 - 使用 `osThreadFlagsSet` / `osThreadFlagsWait`。
 - `osFlagsWaitAll` 表示需同时满足全部标志位。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

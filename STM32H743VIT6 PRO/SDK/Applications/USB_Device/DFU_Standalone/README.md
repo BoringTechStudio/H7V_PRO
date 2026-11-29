@@ -39,6 +39,3 @@ USB DFU (device firmware upgrade) demo using EP0 control transfers.
 
 - 应用区起始地址由 `USBD_DFU_APP_DEFAULT_ADD` 定义。
 - 烧录本工程后设备进入 DFU 模式等待上位机操作。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H743VIT6）。

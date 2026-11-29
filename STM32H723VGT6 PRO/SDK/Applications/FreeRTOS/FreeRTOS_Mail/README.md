@@ -39,6 +39,3 @@ FreeRTOS mailbox demo built on a message queue: a producer thread posts pointers
 
 - 队列长度由 `MAIL_SIZE` 决定，消息大小为指针 `sizeof(Amail_TypeDef *)`。
 - 生产 / 消费者可配置不同优先级，便于观察调度顺序。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

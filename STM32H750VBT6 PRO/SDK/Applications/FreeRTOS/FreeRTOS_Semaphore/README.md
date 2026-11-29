@@ -39,6 +39,3 @@ Demonstrates a binary semaphore shared by two threads with different acquire tim
 
 - `osSemaphoreAcquire(sem, 0)` 为非阻塞尝试；`100U` 为 100 tick 超时。
 - 初始计数 1 表示信号量可用。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。

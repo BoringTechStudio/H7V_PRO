@@ -38,6 +38,3 @@ USB Custom HID device demo, usable with the ST USB HID Demonstrator.
 ## 说明 / Notes
 
 - 报告描述符见 `usbd_customhid.c` / `usbd_desc.c`。
-
----
-> 移植自 STM32H743I-EVAL 官方示例，已适配 H7V_PRO 板（STM32H750VBT6）。
