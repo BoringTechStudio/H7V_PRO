@@ -1,0 +1,12 @@
+; XIP from the QSPI NOR flash at 0x90000000, data/stack in DTCM (128 KB)
+LR_IROM1 0x90000000 0x01000000  {
+  ER_IROM1 0x90000000 0x01000000  {
+   *.o (RESET, +First)
+   *(InRoot$$Sections)
+   .ANY (+RO)
+   .ANY (+XO)
+  }
+  RW_IRAM1 0x20000000 0x00020000  {
+   .ANY (+RW +ZI)
+  }
+}

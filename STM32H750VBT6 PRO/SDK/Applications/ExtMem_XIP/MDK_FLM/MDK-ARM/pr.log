@@ -1,0 +1,6 @@
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'C:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'STM32H750VBT6_FLM'
+After Build - User command #1: cmd.exe /C copy ".\Objects\H7_W25Q64_H750VBT6.axf" "..\H7_W25Q64_H750VBT6.FLM"
+已复制         1 个文件。
+".\Objects\H7_W25Q64_H750VBT6.axf" - 0 Error(s), 0 Warning(s).
+Build Time Elapsed:  00:00:01
