@@ -85,11 +85,7 @@ static void CPU_CACHE_Enable(void);
 static void UART_Config(void);
 static uint8_t Wait_SDCARD_Ready(void);
 
-#ifdef __GNUC__ /* __GNUC__ */
- #define PUTCHAR_PROTOTYPE int __io_putchar(int ch)
- #else
- #define PUTCHAR_PROTOTYPE int fputc(int ch, FILE *f)
- #endif /* __GNUC__ */
+#define PUTCHAR_PROTOTYPE int fputc(int ch, FILE *f)
 
 
 /* Private functions ---------------------------------------------------------*/

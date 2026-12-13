@@ -54,7 +54,7 @@ static uint16_t line_buffer[320];
 lcd_io lcd_io_desc = {
     .spi = &hspi6,
     .rst = {LCD_RST_GPIO_Port, LCD_RST_Pin, 0},
-    .bl  = {LCD_PWR_GPIO_Port, LCD_PWR_Pin, 0},
+    .bl  = {LCD_PWR_GPIO_Port, LCD_PWR_Pin, 1},
     .cs  = {LCD_CS_GPIO_Port,  LCD_CS_Pin,  0},
     .dc  = {LCD_DC_GPIO_Port,  LCD_DC_Pin,  0},
     .te  = { /* TE */ }

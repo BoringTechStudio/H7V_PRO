@@ -28,7 +28,7 @@
 
 | 功能 Function | 引脚 Pin | 说明 Description |
 |------|------|------|
-| LCD_PWR | **PD3** | 电源 / Power |
+| LCD_PWR | **PD3** | 电源 / Power（**高电平点亮** / active-high） |
 | LCD_RST | **PD4** | 复位 / Reset |
 | LCD_DC | **PB4** | 数据/命令 / Data / Command |
 | LCD_SDA | **PB5** | 数据 / Data (MOSI) |

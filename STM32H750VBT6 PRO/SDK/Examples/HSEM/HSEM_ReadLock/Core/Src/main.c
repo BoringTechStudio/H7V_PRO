@@ -43,11 +43,7 @@ static void UART_Config(void);
 static void Error_Handler(void);
 UART_HandleTypeDef UartHandle;
 
-#ifdef __GNUC__ /* __GNUC__ */
-#define PUTCHAR_PROTOTYPE int __io_putchar(int ch)
-#else
 #define PUTCHAR_PROTOTYPE int fputc(int ch, FILE *f)
-#endif /* __GNUC__ */
 
 /* Private functions ---------------------------------------------------------*/
 

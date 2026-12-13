@@ -391,7 +391,6 @@
             </File>
           </Files>
         </Group>
-        
         <Group>
           <GroupName>Application/User/Core</GroupName>
           <Files>
@@ -412,8 +411,6 @@
             </File>
           </Files>
         </Group>
-
-        
         <Group>
           <GroupName>Drivers/STM32H7xx_HAL_Driver</GroupName>
           <Files>
@@ -889,7 +886,6 @@
             </File>
           </Files>
         </Group>
-
         <Group>
           <GroupName>Drivers/CMSIS</GroupName>
           <GroupOption>
@@ -1020,10 +1016,6 @@
             </File>
           </Files>
         </Group>
-        <Group>
-          <GroupName>::CMSIS</GroupName>
-        </Group>
-        
         <Group>
           <GroupName>Drivers/BSP</GroupName>
           <Files>

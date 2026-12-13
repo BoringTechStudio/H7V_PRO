@@ -118,7 +118,7 @@ void lcd_init_hw(lcd* plcd)
 	lcd_delay(100);
 	
 	/* 打开背光 */
-    lcd_io_bl(plcd->io, 1);
+    lcd_io_bl(plcd->io, 0);
     lcd_delay(100);
 	
     // sleep out

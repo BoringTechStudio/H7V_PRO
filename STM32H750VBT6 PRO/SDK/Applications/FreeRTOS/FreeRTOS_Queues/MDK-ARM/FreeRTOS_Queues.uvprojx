@@ -851,7 +851,6 @@
             </File>
           </Files>
         </Group>
-
         <Group>
           <GroupName>Drivers/CMSIS</GroupName>
           <GroupOption>

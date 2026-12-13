@@ -8,11 +8,14 @@ Captures frames from a camera through DCMI + DMA, scales them to fit the SPI ST7
 
 | 项目 | 说明 |
 | --- | --- |
-| MCU | STM32H743VIT6（PRO 板，H7V_PRO） |
+| MCU | STM32H750VBT6（PRO 板，H7V_PRO） |
 | 摄像头 | **OV7725**（SCCB 配置，**QVGA 320×240** RGB565，`CAM_USE_QVGA` 可切回 HQVGA 240×160） |
 | 屏幕 | ST7789：**1.47" / 2.0" / 2.4"** 由 `CAM_LCD_TYPE` 选择（2.0 与 2.4 寸同为 320×240），当前 `LCD_ROTATE_0`（不旋转） |
 | 显示方式 | 三种模式可选：`CAM_SCALE_MODE` 0=cover 铺满 / 1=fit 完整 / **2=1:1 不缩放（最清晰，默认）** |
-| XCLK | TIM1_CH1 PWM 输出（PA8） |
+| XCLK | TIM1_CH1 PWM 输出（PA8），**12 MHz**（`Prescaler=2-1`、`Period=10-1` @ TIM1=240 MHz，与原厂例程的 MCO = HSI48/4 一致） |
+| LCD SPI | **SPI1，60 MBit/s**（`BaudRatePrescaler=2`，PB3/PB5 引脚 `VERY_HIGH`）；一帧 110 KB ≈ 15 ms → 屏刷新 ≈ 68 fps（贴近 ST7789 的 62.5 MHz 上限，排线长时可能花屏，可退回 30 Mbit/s） |
+| 刷屏方式 | 每行 `lcd_write_bulk_dma()`（SPI1_TX = **DMA1_Stream1**）；行缓冲 `s_line[]` 放在 AXI SRAM 段 `CAM_LINE_SRAM`（DMA 访问不到 DTCM），每次启动 DMA 前 `SCB_CleanDCache_by_Addr()` 刷 cache |
+| DCMI | `VSPolarity = HIGH`，DMA **FIFO 使能 + FULL 阈值 + single burst**（原厂设置，避免 QVGA 下溢出） |
 | 串口 | USART1，PA9 / PA10，115200 8N1 |
 
 > 摄像头识别顺序：**OV7725 → OV2640 → OV7670 → OV5640**（见 `BSP/Camera/camera.c` 的 `Camera_Init_Device()`）。插上 PRO 板标配的 OV7725 时会直接命中第一个分支。
@@ -30,9 +33,9 @@ Captures frames from a camera through DCMI + DMA, scales them to fit the SPI ST7
 
 ### LCD 引脚（SPI1）
 
-| LCD_SCL | LCD_SDA | LCD_CS | LCD_DC | LCD_RST | LCD_PWR |
+| LCD_SCL | LCD_SDA | LCD_DC | LCD_CS | LCD_RST | LCD_PWR |
 | --- | --- | --- | --- | --- | --- |
-| **PB3** | **PB5** | **PB6** | **PB4** | **PD6** | **PD3** |
+| **PB3** | **PB5** | **PB4** | **PD7** | **PD4** | **PD3** |
 
 ## 编译 / Build
 
@@ -42,7 +45,11 @@ Captures frames from a camera through DCMI + DMA, scales them to fit the SPI ST7
 
 ## 运行 / Expected
 
-上电后屏幕持续显示摄像头画面：**驱动不旋转**，画面等比放大**铺满整屏**，底部黑底白字显示 `xxFPS`。
+上电后屏幕持续显示摄像头画面：**驱动不旋转**，画面等比放大**铺满整屏**，底部黑底白字显示 `<摄像头帧率>/<刷屏帧率>FPS`。
+
+> **状态栏不与图像重叠**：`CAM_STATUS_H`（默认 16 行）从画面高度里让出来，图像只画到 `height-16`；状态栏底色只刷一次，文字仅在数值变化时（约 1 次/秒）用定宽格式 `%3lu/%3luFPS` 覆盖，所以不会闪屏、也不需要每帧擦除。
+
+> 例：`75/17FPS` = 摄像头出 75 帧/秒，但屏上实际只刷新 17 次/秒——瓶颈是 SPI：一屏 172x320x2 = 110 KB，15 Mbit/s 要 59 ms（17 fps）、30 Mbit/s 要 29 ms（34 fps）。当前用 60 Mbit/s（`BaudRatePrescaler=2`，≈68 fps）；若出现花屏/错位，退到 30 Mbit/s（`BaudRatePrescaler=4`，≈34 fps）即稳定。
 
 `CAM_ROTATE_90` 控制是否把图像数据软件转 90°（驱动仍为 `LCD_ROTATE_0`，不会引入斜纹），`CAM_SCALE_MODE` 控制缩放：
 

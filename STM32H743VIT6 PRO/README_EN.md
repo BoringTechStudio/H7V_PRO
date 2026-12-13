@@ -34,7 +34,7 @@ English | [简体中文](./README.md)
 - RTC backup battery header ×1
 - Debug/serial headers (SWD + USART1)
 
-## 2. Board-Level Pin Map (PinMap.md)
+## 2. Board-Level Pin Map (pinmap.md)
 
 | Function | Pin | Notes |
 |------|------|------|
@@ -57,8 +57,8 @@ English | [简体中文](./README.md)
 | `SDK/` | Software Development Kit |
 | `SDK/Examples/` | Peripheral driver examples (27 peripheral categories, 91 standalone peripheral driver examples) |
 | `SDK/Applications/` | Standalone applications (DCMI2LCD_OV7725 / ExtMem_XIP / FatFs / FreeRTOS / OPENMV4 / QSPI_FLASH / SD+FATFS / SPI_FLASH / SPI_LCD / USB_Device) |
-| `SDK/hello_world/` | USART1 serial demo (printf retarget + interrupt echo + RGB LED heartbeat) |
-| `PinMap.md` | Board-level pin map |
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) |
+| `pinmap.md` | Board-level pin map |
 | `README.md` / `README_EN.md` | This document (Chinese / English) |
 
 ## 4. Examples Library (27 categories / 91 standalone peripheral driver examples)
@@ -72,8 +72,8 @@ English | [简体中文](./README.md)
 | ADC | ADC_DualModeInterleaved |
 | ADC | ADC_InternalChannelConversion |
 | ADC | ADC_OverSampler |
-| ADC | ADC_RegularConversion_Polling |
 | ADC | ADC_Regular_injected_groups |
+| ADC | ADC_RegularConversion_Polling |
 | CEC | CEC_DataExchange |
 | COMP | COMP_AnalogWatchdog |
 | COMP | COMP_Interrupt |
@@ -85,10 +85,10 @@ English | [简体中文](./README.md)
 | DAC | DAC_DualConversion |
 | DAC | DAC_SignalsGeneration |
 | DAC | DAC_SimpleConversion |
-| DMA | DMAMUX_RequestGen |
-| DMA | DMAMUX_SYNC |
 | DMA | DMA_FIFOMode |
 | DMA | DMA_FLASHToRAM |
+| DMA | DMAMUX_RequestGen |
+| DMA | DMAMUX_SYNC |
 | FDCAN | FDCAN_Classic_Frame_Networking |
 | FDCAN | FDCAN_Clock_calibration |
 | FDCAN | FDCAN_Com_IT |
@@ -124,9 +124,9 @@ English | [简体中文](./README.md)
 | PWR | PWR_STOP_RTC |
 | QSPI | QSPI_MemoryMapped |
 | QSPI | QSPI_MemoryMappedDual |
-| QSPI | QSPI_ReadWriteDual_DMA |
 | QSPI | QSPI_ReadWrite_DMA |
 | QSPI | QSPI_ReadWrite_IT |
+| QSPI | QSPI_ReadWriteDual_DMA |
 | RCC | RCC_ClockConfig |
 | RNG | RNG_MultiRNG |
 | RTC | RTC_Alarm |
@@ -135,8 +135,8 @@ English | [简体中文](./README.md)
 | SAI | SAI_AudioPlay |
 | SAI | SAI_AudioPlayback |
 | SD | SD_ReadWrite_DMA |
-| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_DMA_HS |
+| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_IT |
 | TIM | TIM_6Steps |
 | TIM | TIM_Asymetric |

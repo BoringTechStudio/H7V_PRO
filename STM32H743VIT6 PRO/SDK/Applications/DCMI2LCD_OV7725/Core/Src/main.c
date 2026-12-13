@@ -58,7 +58,7 @@ static uint16_t line_buffer[320];
 lcd_io lcd_io_desc = {
     .spi = &hspi1,
     .rst = {LCD_RST_GPIO_Port, LCD_RST_Pin, 0},
-    .bl  = {LCD_PWR_GPIO_Port, LCD_PWR_Pin, 0},
+    .bl  = {LCD_PWR_GPIO_Port, LCD_PWR_Pin, 1},
     .cs  = {LCD_CS_GPIO_Port,  LCD_CS_Pin,  0},
     .dc  = {LCD_DC_GPIO_Port,  LCD_DC_Pin,  0},
     .te  = { /* TE */ }
@@ -131,9 +131,12 @@ lcd lcd_desc = {
 #endif
 
 #define CAM_FPS_WINDOW_MS  1000U   /* FPS measurement window */
+#define CAM_STATUS_H       16U     /* bottom status bar reserved from the picture */
 
 /* Largest panel dimension, used to size the scaling tables */
 #define CAM_MAP_MAX        320U
+/* LCD line buffer must live in AXI SRAM: DMA1/DMA2 cannot reach DTCM */
+#define CAM_LINE_ATTR      __attribute__((section("CAM_LINE_SRAM"), aligned(32)))
 
 /* The picture is scaled (aspect ratio kept) so that it COVERS the whole panel; the
    pixels that do not fit are cropped symmetrically, so nothing is stretched.
@@ -149,7 +152,7 @@ static uint16_t s_row_map[CAM_MAP_MAX];     /* dest row    -> source row        
 static uint16_t s_frame[CAM_FRAME_WIDTH][CAM_FRAME_HEIGHT] CAM_FRAME_ATTR;
 
 /* One scaled output line, rebuilt for every picture row */
-static uint16_t s_line[CAM_MAP_MAX];
+static uint16_t s_line[CAM_MAP_MAX] CAM_LINE_ATTR;
 
 static void Cam_SetupDisplay(void);
 static void Cam_DrawFrame(void);
@@ -157,7 +160,14 @@ static void Cam_DrawFrame(void);
 /* Set by the DCMI frame event, cleared after the frame has been drawn */
 static volatile uint32_t s_frame_ready;
 /* Frames counted in the last CAM_FPS_WINDOW_MS */
+/* camera frame rate (DCMI frame IRQ) and panel refresh rate (drawn frames) */
 static uint32_t s_camera_fps;
+static uint32_t s_draw_fps;
+static uint32_t s_drawn;
+static uint32_t s_draw_tick;
+/* last values pushed to the status bar (redraw only on change) */
+static uint32_t s_shown_cam;
+static uint32_t s_shown_draw;
 
 /* USER CODE END PV */
 
@@ -248,6 +258,10 @@ int main(void)
 
   Cam_SetupDisplay();
 
+  /* status bar: painted once, the picture is drawn above it from now on */
+  lcd_fill(&lcd_desc, 0U, (uint16_t)(lcd_desc.hw->height - CAM_STATUS_H), 85U,
+           (uint16_t)(lcd_desc.hw->height - 1U), BLACK);
+
   Camera_Init_Device(&hi2c1, CAM_FRAMESIZE);
 
   HAL_Delay(500);
@@ -263,11 +277,25 @@ int main(void)
       s_frame_ready = 0U;
       Cam_DrawFrame();
 
-      /* FPS in the lower left corner, the black box keeps it readable on video */
-      lcd_fill(&lcd_desc, 0U, (uint16_t)(lcd_desc.hw->height - 16U), 59U,
-               (uint16_t)(lcd_desc.hw->height - 1U), BLACK);
-      lcd_print(&lcd_desc, 2U, (uint16_t)(lcd_desc.hw->height - 16U), "%luFPS",
-                (unsigned long)s_camera_fps);
+      /* count frames actually pushed to the panel (SPI is the bottleneck) */
+      s_drawn++;
+      if ((HAL_GetTick() - s_draw_tick) >= CAM_FPS_WINDOW_MS)
+      {
+        s_draw_tick = HAL_GetTick();
+        s_draw_fps  = s_drawn;
+        s_drawn     = 0U;
+      }
+
+      /* status bar sits outside the picture area: refresh the text only when the
+         value changes, fixed width so the old digits are simply overwritten */
+      if ((s_camera_fps != s_shown_cam) || (s_draw_fps != s_shown_draw))
+      {
+        s_shown_cam  = s_camera_fps;
+        s_shown_draw = s_draw_fps;
+        lcd_print(&lcd_desc, 2U, (uint16_t)(lcd_desc.hw->height - CAM_STATUS_H),
+                  "%3lu/%3luFPS",
+                  (unsigned long)s_shown_cam, (unsigned long)s_shown_draw);
+      }
     }
     /* USER CODE END WHILE */
 
@@ -342,7 +370,7 @@ void SystemClock_Config(void)
 static void Cam_SetupDisplay(void)
 {
   uint32_t panel_w = lcd_desc.hw->width;
-  uint32_t panel_h = lcd_desc.hw->height;
+  uint32_t panel_h = (uint32_t)lcd_desc.hw->height - CAM_STATUS_H;  /* keep the status bar free */
   uint32_t src_w;                 /* source columns that stay visible */
   uint32_t src_h;                 /* source rows that stay visible    */
   uint32_t off_x;
@@ -449,7 +477,10 @@ static void Cam_DrawFrame(void)
     }
 #endif
 
-    lcd_write_bulk(lcd_desc.io, (uint8_t *)s_line, (uint32_t)s_img_w * 2U);
+    /* hand the line to SPI through DMA (the CPU wrote it into a cacheable
+       AXI SRAM buffer, so flush that line before the DMA reads memory) */
+    SCB_CleanDCache_by_Addr((uint32_t *)s_line, (uint32_t)s_img_w * 2U);
+    lcd_write_bulk_dma(lcd_desc.io, (uint8_t *)s_line, (uint32_t)s_img_w * 2U);
   }
 }
 

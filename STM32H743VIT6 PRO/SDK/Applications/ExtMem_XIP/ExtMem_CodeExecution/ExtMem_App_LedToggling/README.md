@@ -23,7 +23,6 @@
 | `Core/Src/system_stm32h7xx.c` | 时钟配置 + 向量表重定位到 `APPLICATION_ADDRESS` |
 | `MDK-ARM/SCT/ExtMem_App_LedToggling.sct` | XIP 分散加载文件 |
 
-
 ## 编译
 
 Keil：`MDK-ARM/ExtMem_App_LedToggling.uvprojx`，**0 Error / 0 Warning**

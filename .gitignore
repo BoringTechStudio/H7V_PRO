@@ -25,3 +25,10 @@ JLinkLog.txt
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ---------------------------------------------------------------------------
+# board synchronisation helpers (not part of the SDK)
+# ---------------------------------------------------------------------------
+*.7z
+DebugConfig/
+build_sync.log

@@ -64,6 +64,28 @@ void lcd_write_halfword(lcd_io* lcdio, uint16_t data)
     lcd_spi_transmit(lcdio->spi, (uint8_t *)&data, 0x02);
 }
 
+static void lcd_spi_transmit_dma(void* spi, uint8_t* data, uint32_t len)
+{
+    while(spi && len) {
+        if(len > 0xffff) {
+            len -= 0xffff;
+            HAL_SPI_Transmit_DMA(spi, data, 0xffff);
+        } else {
+            HAL_SPI_Transmit_DMA(spi, data, len);
+            break;
+        }
+    }
+    while (HAL_SPI_GetState(spi) != HAL_SPI_STATE_READY)
+    {
+    }
+}
+
+void lcd_write_bulk_dma(lcd_io* lcdio, uint8_t* data, uint32_t len)
+{
+    lcd_io_dc(lcdio, 1);
+    lcd_spi_transmit_dma(lcdio->spi, (uint8_t *)data, len);
+}
+
 void lcd_write_bulk(lcd_io* lcdio, uint8_t* data, uint32_t len)
 {
     lcd_io_dc(lcdio, 1);

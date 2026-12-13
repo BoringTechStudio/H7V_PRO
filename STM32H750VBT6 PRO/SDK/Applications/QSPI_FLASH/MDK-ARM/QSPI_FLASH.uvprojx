@@ -982,9 +982,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>::CMSIS</GroupName>
-        </Group>
-        <Group>
           <GroupName>Drivers/BSP/STM32H7xx_H7V_NANO</GroupName>
           <Files>
             <File>

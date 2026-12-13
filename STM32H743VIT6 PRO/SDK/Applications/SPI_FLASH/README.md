@@ -55,13 +55,13 @@ SPI     : erase + write + read back ... PASS
 | `Core/Src/main.c` | 时钟 / 缓存 / MPU 初始化，printf 重定向，`SPI_Flash_Test()` 测试流程 |
 | `Core/Src/spi.c` / `Core/Inc/spi.h` | SPI2 初始化 + MSP（PB13/PB14/PB15 复用、PB12 片选） |
 | `Components/sfud/src/sfud.c` / `sfud_sfdp.c` | SFUD 主库与 SFDP 解析 |
-| `Components/sfud/port/sfud_port.c` | SFUD 的 SPI 移植层（HAL SPI 收发 + 片选时序） |
+| `Components/sfud/port/sfud_port.c` | SFUD 的 SPI 接口层（HAL SPI 收发 + 片选时序） |
 | `Components/sfud/inc/sfud_cfg.h` | SFUD 配置：设备索引、`SFUD_USING_SFDP`、调试开关 |
 
 ## 说明 / Notes
 
 - **SFDP 优先**：`SFUD_USING_SFDP` 打开后，只要芯片支持 SFDP 就能自动识别容量与擦除粒度，无需手工加表；不支持 SFDP 的老片会回落到 `SFUD_USING_FLASH_INFO_TABLE`。
 - **片选时序**：`sfud_port.c` 中 `SPI_FLASH_CS_LOW()` → `HAL_SPI_Transmit/Receive` → `SPI_FLASH_CS_HIGH()`，收发之间保持 CS 有效，符合 W25Q 的 8-bit 命令格式（0x03/0x02/0x20/0x06…）。
-- **与 QSPI_FLASH 例程的区别**：`QSPI_FLASH` 走硬件 QSPI/OSPI 外设 + 内存映射；本例程走普通 SPI，占用引脚少（4 根），速度较低（12.5 MHz），代码更通用、便于移植。
+- **与 QSPI_FLASH 例程的区别**：`QSPI_FLASH` 走硬件 QSPI/OSPI 外设 + 内存映射；本例程走普通 SPI，占用引脚少（4 根），速度较低（12.5 MHz），代码更通用。
 - **修改 SPI 速度**：调 `Core/Src/spi.c` 里的 `hspi2.Init.BaudRatePrescaler`（`SPI_BAUDRATEPRESCALER_8` = 12.5 MHz，`_4` = 25 MHz，`_2` = 50 MHz）。
 - **更换芯片**：把 `Components/sfud/inc/sfud_cfg.h` 的 `SFUD_W25_DEVICE_INDEX` 与设备表按需扩展即可支持多片 Flash。

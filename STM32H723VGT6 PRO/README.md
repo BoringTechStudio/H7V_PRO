@@ -14,7 +14,7 @@
 ### 时钟
 - 25MHz HSE 晶振 ×1，32.768KHz LSE 晶振 ×1
 
-### 存储（选配）
+### 外部存储（选配，不标配）
 - W25Q128 片外 QSPI Flash ×1
 
 ### 按键 & LED
@@ -31,7 +31,7 @@
 - RTC 后备电池接口 ×1
 - 调试/串口排针（SWD + USART1）
 
-## 二、板级引脚映射（PinMap.md）
+## 二、板级引脚映射（pinmap.md）
 
 | 功能 | 引脚 | 说明 |
 |------|------|------|
@@ -54,8 +54,8 @@
 | `SDK/` | 软件开发套件（Software Development Kit） |
 | `SDK/Examples/` | 外设驱动例程（25 个外设分类，75 个独立外设驱动例程） |
 | `SDK/Applications/` | 独立应用（DCMI2LCD_OV5640_OV2640 / ExtMem_XIP / FatFs / FreeRTOS / LCD / QSPI_FLASH / SPI_FLASH / USB_Device） |
-| `SDK/hello_world/` | USART1 串口收发 |
-| `PinMap.md` | 板级引脚定义 |
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） |
+| `pinmap.md` | 板级引脚定义 |
 | `README.md` / `README_EN.md` | 本说明文档（中文 / 英文） |
 
 ## 四、Examples 例程库（25 类 / 共 75 个独立外设驱动例程）
@@ -63,13 +63,13 @@
 | 分类 | 例程名称 |
 |------|----------|
 | ADC | ADC_AnalogWatchdog |
-| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DifferentialMode |
+| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DualModeInterleaved |
 | ADC | ADC_InternalChannelConversion |
 | ADC | ADC_OverSampler |
-| ADC | ADC_RegularConversion_Polling |
 | ADC | ADC_Regular_injected_groups |
+| ADC | ADC_RegularConversion_Polling |
 | CEC | CEC_DataExchange |
 | COMP | COMP_AnalogWatchdog |
 | COMP | COMP_Interrupt |
@@ -80,10 +80,10 @@
 | CRC | CRC_UserDefinedPolynomial |
 | DAC | DAC_SignalsGeneration |
 | DAC | DAC_SimpleConversion |
-| DMA | DMAMUX_RequestGen |
-| DMA | DMAMUX_SYNC |
 | DMA | DMA_FIFOMode |
 | DMA | DMA_FLASHToRAM |
+| DMA | DMAMUX_RequestGen |
+| DMA | DMAMUX_SYNC |
 | FDCAN | FDCAN_Classic_Frame_Networking |
 | FDCAN | FDCAN_Clock_calibration |
 | FDCAN | FDCAN_Com_IT |
@@ -95,9 +95,9 @@
 | I2C | I2C_WakeUpFromStop |
 | IWDG | IWDG_WindowMode |
 | LPTIM | LPTIM_Encoder |
-| LPTIM | LPTIM_PWMExternalClock |
-| LPTIM | LPTIM_PWM_LSE |
 | LPTIM | LPTIM_PulseCounter |
+| LPTIM | LPTIM_PWM_LSE |
+| LPTIM | LPTIM_PWMExternalClock |
 | LPTIM | LPTIM_Timeout |
 | MDMA | MDMA_GPDMA_Triggering |
 | MDMA | MDMA_LinkedList |
@@ -116,8 +116,8 @@
 | SAI | SAI_AudioPlay |
 | SAI | SAI_AudioPlayback |
 | SD | SD_ReadWrite_DMA |
-| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_DMA_HS |
+| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_IT |
 | TIM | TIM_6Steps |
 | TIM | TIM_Asymetric |

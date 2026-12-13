@@ -851,7 +851,6 @@
             </File>
           </Files>
         </Group>
-
         <Group>
           <GroupName>Drivers/CMSIS</GroupName>
           <GroupOption>
@@ -983,9 +982,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>::CMSIS</GroupName>
-        </Group>
-        <Group>
           <GroupName>Drivers/BSP/STM32H7xx_H7V_NANO</GroupName>
           <Files>
             <File>
@@ -1029,6 +1025,9 @@
               <FilePath>../Middlewares/Third_Party/FatFs/src/option/syscall.c</FilePath>
             </File>
           </Files>
+        </Group>
+        <Group>
+          <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>
     </Target>
